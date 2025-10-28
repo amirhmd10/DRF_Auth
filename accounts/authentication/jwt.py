@@ -1,17 +1,10 @@
-from rest_framework_simplejwt.tokens import UntypedToken
-from rest_framework_simplejwt.exceptions import TokenError , InvalidToken
+from rest_framework_simplejwt.tokens import RefreshToken
 
-def get_jti_from_token(token_str):
-    try :
-        token = UntypedToken(token_str)
-        jti = token.get('jti')
-        exp=token.get('exp')
-        return jti,exp
-    except TokenError as e:
-        raise InvalidToken(str(e))
+def get_token_for_user(user):
+    refresh = RefreshToken.for_user(user)
+    access = refresh.access_token
 
-
-
-
-
-
+    return{
+        'access' : str (access),
+        'refresh' : str(refresh),
+    }
