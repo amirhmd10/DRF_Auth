@@ -4,8 +4,8 @@ from .models import User, Profile
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    list_display = ("email", "username", "is_verified", "two_factor_enabled", "is_staff", "date_joined")
-    list_filter = ("is_staff", "is_verified", "two_factor_enabled")
+    list_display = ("email", "username", "is_verified", "two_factor_authenticated", "is_staff", "date_joined")
+    list_filter = ("is_staff", "is_verified", "two_factor_authenticated")
     search_fields = ("email", "username", "full_name")
     ordering = ("-date_joined",)
     readonly_fields = ("date_joined", "last_login")
@@ -13,7 +13,7 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = (
         (None, {"fields": ("email", "username", "password")}),
         ("Personal Info", {"fields": ("full_name",)}),
-        ("Security", {"fields": ("is_verified", "two_factor_enabled")}),
+        ("Security", {"fields": ("is_verified", "two_factor_authenticated")}),
         ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         ("Dates", {"fields": ("last_login", "date_joined")}),
     )
